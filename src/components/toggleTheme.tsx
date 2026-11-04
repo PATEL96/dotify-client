@@ -1,42 +1,30 @@
 "use client";
-// components/ThemeToggle.tsx
 import { SunIcon, MoonIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
 import { Button } from "./ui/button";
 
+const subscribe = () => () => {};
+
 export const ThemeToggleButton = () => {
-    const [theme, setTheme] = useState<"light" | "dark">("dark");
-
-    useEffect(() => {
-        const storedTheme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-        ).matches;
-
-        if (storedTheme === "dark" || (!storedTheme && prefersDark)) {
-            document.documentElement.classList.add("dark");
-            setTheme("dark");
-        } else {
-            document.documentElement.classList.remove("dark");
-            setTheme("light");
-        }
-    }, []);
-
-    const toggleTheme = () => {
-        if (theme === "dark") {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-        } else {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-        }
-        // Force a page refresh
-        window.location.reload();
-    };
+    const { resolvedTheme, setTheme } = useTheme();
+    // Avoid hydration mismatch: the resolved theme is unknown on the server.
+    const mounted = useSyncExternalStore(
+        subscribe,
+        () => true,
+        () => false,
+    );
+    const isDark = mounted && resolvedTheme === "dark";
 
     return (
-        <Button onClick={toggleTheme} variant={"outline"}>
-            {theme === "light" ? <MoonIcon /> : <SunIcon />}
+        <Button
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            variant="ghost"
+            size="icon"
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        >
+            {isDark ? <SunIcon /> : <MoonIcon />}
         </Button>
     );
 };

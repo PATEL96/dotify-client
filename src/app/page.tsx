@@ -1,11 +1,14 @@
-'use client'
-import ImageProcessor from '@/components/ImageProcessor';
+import Hero from "@/components/Hero";
+import ImageProcessor from "@/components/ImageProcessor";
 
 const Home = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <ImageProcessor />
-    </div>
+    <main className="bg-dot-grid">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+        <Hero />
+        <ImageProcessor />
+      </div>
+    </main>
   );
 };
 

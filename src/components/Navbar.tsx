@@ -1,91 +1,75 @@
-"use client";
-import { ThemeToggleButton } from "./toggleTheme";
-import GitHubButton from "react-github-btn";
+import Link from "next/link";
 import { Github, Heart, Star } from "lucide-react";
+import { ThemeToggleButton } from "./toggleTheme";
+import { DotMark } from "./DotMark";
+import { Button } from "./ui/button";
+
+const links = [
+    {
+        href: "https://github.com/PATEL96",
+        label: "Follow @PATEL96 on GitHub",
+        Icon: Github,
+        className: "",
+    },
+    {
+        href: "https://github.com/PATEL96/dotify-client",
+        label: "Star PATEL96/dotify-client on GitHub",
+        Icon: Star,
+        className: "hover:text-yellow-500",
+    },
+    {
+        href: "https://github.com/sponsors/PATEL96",
+        label: "Sponsor @PATEL96 on GitHub",
+        Icon: Heart,
+        className: "hover:text-pink-500",
+    },
+];
 
 export default function Navbar() {
     return (
-        <div className="h-[10svh] text-2xl font-bold flex items-center justify-between sticky top-0 w-full bg-[#fffff66] z-10 backdrop-blur-xs ">
-            <div className="drop-shadow-xs m-3 cursor-default flex items-center justify-start gap-5 text-center">
-                DOTIFY
-            </div>
-            <div className="m-3 flex items-center justify-evenly gap-5">
-                {/* Desktop GitHub buttons */}
-                <div className="md:flex items-center justify-evenly gap-6 hidden">
-                    <div>
-                        <GitHubButton
-                            href="https://github.com/PATEL96"
-                            data-color-scheme="no-preference: dark; light: dark; dark: dark;"
-                            data-size="large"
-                            data-show-count="true"
-                            aria-label="Follow @PATEL96 on GitHub"
-                        >
-                            Follow @PATEL96
-                        </GitHubButton>
-                    </div>
-                    <div>
-                        <GitHubButton
-                            href="https://github.com/PATEL96/dotify-client"
-                            data-color-scheme="no-preference: dark; light: dark; dark: dark;"
-                            data-size="large"
-                            data-show-count="true"
-                            aria-label="Star PATEL96/dotify-client on GitHub"
-                        >
-                            Star
-                        </GitHubButton>
-                    </div>
-                    <div>
-                        <GitHubButton
-                            href="https://github.com/sponsors/PATEL96"
-                            data-color-scheme="no-preference: dark; light: dark; dark: dark;"
-                            data-icon="octicon-heart"
-                            data-size="large"
-                            aria-label="Sponsor @PATEL96 on GitHub"
-                        >
-                            Sponsor
-                        </GitHubButton>
-                    </div>
-                </div>
+        <header className="sticky top-0 z-30 border-b border-border bg-background/70 backdrop-blur-md">
+            <nav
+                aria-label="Main"
+                className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6"
+            >
+                <Link
+                    href="/"
+                    className="flex items-center gap-2.5 rounded-md"
+                    aria-label="Dotify home"
+                >
+                    <DotMark className="size-6" />
+                    <span className="font-display text-2xl font-bold leading-none tracking-wide">
+                        DOTIFY
+                    </span>
+                </Link>
 
-                {/* Mobile GitHub icons */}
-                <div className="flex md:hidden items-center gap-4">
-                    <a
-                        href="https://github.com/PATEL96"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Follow @PATEL96 on GitHub"
-                    >
-                        <Github
-                            size={24}
-                            className="text-neutral-300 transition-colors"
-                        />
-                    </a>
-                    <a
-                        href="https://github.com/PATEL96/dotify-client"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Star PATEL96/dotify-client on GitHub"
-                    >
-                        <Star
-                            size={24}
-                            className="text-yellow-500 transition-colors"
-                        />
-                    </a>
-                    <a
-                        href="https://github.com/sponsors/PATEL96"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Sponsor @PATEL96 on GitHub"
-                    >
-                        <Heart
-                            size={24}
-                            className="text-pink-500 transition-colors"
-                        />
-                    </a>
+                <div className="flex items-center gap-1">
+                    {links.map(({ href, label, Icon, className }) => (
+                        <Button
+                            key={href}
+                            asChild
+                            variant="ghost"
+                            size="icon"
+                            className={className}
+                        >
+                            <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={label}
+                                title={label}
+                            >
+                                <Icon />
+                            </a>
+                        </Button>
+                    ))}
+                    <span
+                        className="mx-1 h-5 w-px bg-border"
+                        aria-hidden="true"
+                    />
+                    <ThemeToggleButton />
                 </div>
-
-                <ThemeToggleButton />
-            </div>
-        </div>
+            </nav>
+        </header>
     );
 }
